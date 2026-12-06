@@ -1,0 +1,108 @@
+/* Uma Noite na Itália em Casa: mobile first, sem dependências.
+   Fontes: Bodoni Moda e EB Garamond. Para usar as fontes reais, coloque os .woff2 em
+   /assets/fonts/ (ver README). Sem eles, o navegador usa as alternativas locais. */
+@font-face{font-family:"Bodoni Moda";src:url("../fonts/BodoniModa.woff2") format("woff2");font-display:swap;font-weight:400 900}
+@font-face{font-family:"EB Garamond";src:url("../fonts/EBGaramond.woff2") format("woff2");font-display:swap;font-weight:400 800}
+
+:root{
+  --navy:#1b2a44; --navy-2:#24365a; --cream:#f6efe2; --cream-2:#efe4d0;
+  --terra:#a8472a; /* terracota escurecida para contraste AA sobre creme */
+  --terra-dark:#8a3820; --ink:#1f1d1a; --muted:#57504a;
+  --serif-d:"Bodoni Moda","Bodoni 72","Didot","Bodoni MT",Georgia,serif;
+  --serif:"EB Garamond",Garamond,"Times New Roman",Georgia,serif;
+  --max:68rem; --read:40rem; --r:.4rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);font-size:1.18rem;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--terra-dark);text-underline-offset:.18em}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif-d);color:var(--navy);line-height:1.15;font-weight:700;margin:0 0 .6em}
+h1{font-size:clamp(2.1rem,7vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:.5rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.15rem}
+.read{max-width:var(--read);margin:0 auto}
+.eyebrow{font-variant:small-caps;letter-spacing:.12em;color:var(--terra-dark);font-size:1rem;margin-bottom:.4rem}
+.muted{color:var(--muted)}
+.provisorio{background:#fff3c4;outline:1px dashed #9a7b00;padding:0 .2em}
+
+/* Cabeçalho */
+.site-header{background:var(--navy);color:var(--cream)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-block:.7rem}
+.logo{font-family:var(--serif-d);color:var(--cream);text-decoration:none;font-size:1.35rem;font-weight:700}
+.logo span{color:#e8a58c}
+.nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:0;padding:0}
+.nav a{color:var(--cream);text-decoration:none;font-size:1.05rem;padding:.35rem 0;display:inline-block}
+.nav a:hover,.nav a[aria-current="page"]{text-decoration:underline}
+
+/* Seções */
+section{padding:3rem 0}
+.hero{background:var(--navy);color:var(--cream);padding:2.5rem 0 3.5rem}
+.hero h1{color:var(--cream)}
+.hero .eyebrow{color:#f0b9a4}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+.hero p.lead{font-size:1.3rem}
+.cover{aspect-ratio:3/4;max-width:17rem;margin:0 auto;background:var(--cream);color:var(--navy);border-radius:.2rem;box-shadow:0 1.2rem 2.5rem rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.5rem;border:6px double var(--terra)}
+.cover strong{font-family:var(--serif-d);font-size:1.7rem;line-height:1.1}
+.cover small{display:block;margin-top:.8rem;font-size:.95rem;color:var(--muted)}
+.alt{background:var(--cream-2)}
+.dark{background:var(--navy);color:var(--cream)}
+.dark h2,.dark h3{color:var(--cream)}
+.cards{display:grid;gap:1rem;padding:0;list-style:none}
+.card{background:#fffaf1;border:1px solid #e2d4bb;border-radius:var(--r);padding:1.25rem}
+blockquote{margin:1.5rem 0;padding:.4rem 0 .4rem 1.1rem;border-left:4px solid var(--terra);font-style:italic;font-size:1.25rem}
+.price{font-family:var(--serif-d);font-size:2.6rem;color:var(--navy);margin:.2rem 0}
+.price-box{background:#fffaf1;border:2px solid var(--navy);border-radius:var(--r);padding:1.5rem;text-align:center;max-width:30rem;margin:0 auto}
+.btn{display:inline-block;background:var(--terra);color:#fff;font-family:var(--serif);font-weight:700;font-size:1.2rem;text-decoration:none;padding:.85rem 1.6rem;border-radius:var(--r);border:0;cursor:pointer;min-height:48px}
+.btn:hover{background:var(--terra-dark);color:#fff}
+.btn-ghost{background:transparent;color:var(--cream);border:2px solid var(--cream)}
+.btn-ghost:hover{background:var(--cream);color:var(--navy)}
+details{border-bottom:1px solid #d9c9ad;padding:.8rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+
+/* Formulário */
+form .field{margin-bottom:1rem}
+label{display:block;font-weight:700;margin-bottom:.3rem}
+input[type=email],input[type=text]{width:100%;font:inherit;padding:.7rem .8rem;border:2px solid var(--navy);border-radius:var(--r);background:#fff;min-height:48px}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+.check input{width:1.3rem;height:1.3rem;margin-top:.25rem;flex:none}
+
+/* Artigos e receitas */
+article h2{margin-top:2rem}
+.recipe{background:#fffaf1;border:1px solid #e2d4bb;border-radius:var(--r);padding:1.25rem;margin:2rem 0}
+.recipe dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin:0 0 1rem}
+.recipe dt{font-weight:700}
+.recipe dd{margin:0}
+.recipe ol li{margin-bottom:.5rem}
+.post-list{list-style:none;padding:0;display:grid;gap:1rem}
+.cta-inline{background:var(--cream-2);border-radius:var(--r);padding:1.25rem;margin:2rem 0}
+
+/* Rodapé */
+.site-footer{background:var(--navy);color:var(--cream);padding:2rem 0;font-size:1rem}
+.site-footer a{color:var(--cream)}
+.site-footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}
+.linkbtn{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+
+/* Banner de cookies */
+.cookie{position:fixed;inset:auto .6rem .6rem .6rem;z-index:50;background:#fffaf1;color:var(--ink);border:2px solid var(--navy);border-radius:var(--r);padding:1rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.25);max-width:38rem;margin:0 auto}
+.cookie[hidden]{display:none}
+.cookie p{font-size:1rem;margin-bottom:.7rem}
+.cookie .actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.cookie .btn{font-size:1rem;padding:.6rem 1rem}
+.cookie .btn-sec{background:var(--navy)}
+.cookie .btn-sec:hover{background:var(--navy-2)}
+
+@media (min-width:48rem){
+  body{font-size:1.22rem}
+  .hero-grid{grid-template-columns:1.4fr 1fr}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  .cards.c2{grid-template-columns:repeat(2,1fr)}
+  section{padding:4.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
