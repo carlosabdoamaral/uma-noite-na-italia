@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/uma-noite-na-italia/assets/css/style.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/uma-noite-na-italia/assets/js/site.js" defer></script>
-
+<script src="/uma-noite-na-italia/assets/js/consent.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Pão da casa", "alternateName": "Pane di casa", "author": {"@type": "Person", "name": "Carlos Amaral"}, "recipeCuisine": "Italiana", "recipeCategory": "Pão", "description": "Pão sem sova, com descanso e dobras, assado em panela de ferro tampada no forno de casa.", "recipeYield": "1 pão de 1,5 kg", "totalTime": "PT3H30M", "cookTime": "PT1H", "recipeIngredient": ["1 kg de farinha forte", "20 g de sal", "10 g de fermento biológico seco", "700 ml de água morna"], "recipeInstructions": [{"@type": "HowToStep", "text": "Numa tigela, misture a farinha e o sal. Em outra, dissolva o fermento na água morna."}, {"@type": "HowToStep", "text": "Junte os dois e mexa com colher de pau até não sobrar farinha seca. A massa fica mole e pegajosa. É assim mesmo."}, {"@type": "HowToStep", "text": "Tampe a tigela com uma tampa ou com plástico filme e deixe descansar 20 minutos. A massa não pode ficar exposta, senão forma uma pele e resseca. Se preferir usar pano, cuidado: o pano úmido pode grudar na massa e o seco puxa a umidade dela."}, {"@type": "HowToStep", "text": "Molhe a mão, puxe uma ponta da massa para cima e dobre sobre o centro. Gire a tigela e repita quatro vezes. Tampe de novo e descanse mais 20 minutos."}, {"@type": "HowToStep", "text": "Repita descanso e dobras até completar quatro rodadas. A cada uma a massa fica mais lisa e firme."}, {"@type": "HowToStep", "text": "Vire a massa na bancada com pouca farinha, puxe as bordas para baixo e forme uma bola esticada por cima."}, {"@type": "HowToStep", "text": "Acomode a massa na panela de ferro forrada com papel para forno (use papel para forno antiaderente: o papel manteiga comum gruda no pão). Deixe crescer 1 hora, tampada com filme ou a própria tampa. Na metade desse tempo, ligue o forno a 230 °C com a panela vazia dentro."}, {"@type": "HowToStep", "text": "Leve ao forno com a panela tampada e asse por 10 minutos, só para a massa firmar."}, {"@type": "HowToStep", "text": "Tire a panela do forno, polvilhe farinha por cima e faça o corte central, um risco firme com a lâmina ou com uma faca bem afiada, de ponta a ponta, que vira o desenho do pão. Faça isso rápido, porque a massa perde calor e pode murchar."}, {"@type": "HowToStep", "text": "Tampe, volte ao forno e asse mais 20 minutos. Depois tire a tampa e asse mais 30, até a casca ficar bem dourada."}, {"@type": "HowToStep", "text": "Espere pelo menos meia hora antes de cortar. O miolo termina de cozinhar fora do forno."}]}</script>
 </head>
 <body data-event="" data-price="57" data-base="/uma-noite-na-italia">
@@ -68,11 +68,18 @@
     <img class="foot-logo" src="/uma-noite-na-italia/assets/img/ilustracoes/logo-cm-128.webp" width="64" height="64" alt="C coração M" loading="lazy">
     <ul>
       <li><a href="/uma-noite-na-italia/privacidade/">Política de privacidade</a></li>
-
+      <li><button type="button" class="linkbtn" data-open-cookies>Preferências de cookies</button></li>
       <li><a href="https://www.instagram.com/carlosamaral._/" rel="noopener">Instagram</a></li>
     </ul>
     <p>&copy; <span id="ano">2026</span> Uma Noite na Itália em Casa. Texto e receitas: Carlos Amaral. Ilustrações: acervo CM.</p>
   </div>
 </footer>
+<div id="cookie-banner" class="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" hidden>
+  <p><strong id="cookie-titulo">Cookies, só com a sua permissão.</strong> Usamos cookies de medição (Google Analytics) para saber quais páginas ajudam as pessoas. Nada é ativado antes de você escolher. <a href="/uma-noite-na-italia/privacidade/">Saiba mais</a>.</p>
+  <div class="actions">
+    <button type="button" class="btn" data-consent="granted">Aceitar</button>
+    <button type="button" class="btn btn-sec" data-consent="denied">Recusar</button>
+  </div>
+</div>
 </body>
 </html>

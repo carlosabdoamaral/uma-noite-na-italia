@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/uma-noite-na-italia/assets/css/style.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/uma-noite-na-italia/assets/js/site.js" defer></script>
-
+<script src="/uma-noite-na-italia/assets/js/consent.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Uma Noite na Itália em Casa", "alternateName": "A nossa história e a história da cozinha italiana", "author": {"@type": "Person", "name": "Carlos Amaral"}, "inLanguage": "pt-BR", "bookFormat": "https://schema.org/EBook", "datePublished": "2026", "url": "https://carlosabdoamaral.github.io/uma-noite-na-italia/", "image": "https://carlosabdoamaral.github.io/uma-noite-na-italia/assets/img/og-capa.jpg", "description": "34 receitas pensadas para cozinha e forno de casa, três mil anos de história da cozinha italiana e o roteiro do anfitrião para receber em casa.", "offers": {"@type": "Offer", "price": "57.00", "priceCurrency": "BRL", "availability": "https://schema.org/PreOrder", "url": "https://carlosabdoamaral.github.io/uma-noite-na-italia/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Uma Noite na Itália em Casa", "url": "https://carlosabdoamaral.github.io/uma-noite-na-italia/"}</script>
 </head>
@@ -131,11 +131,18 @@
     <img class="foot-logo" src="/uma-noite-na-italia/assets/img/ilustracoes/logo-cm-128.webp" width="64" height="64" alt="C coração M" loading="lazy">
     <ul>
       <li><a href="/uma-noite-na-italia/privacidade/">Política de privacidade</a></li>
-
+      <li><button type="button" class="linkbtn" data-open-cookies>Preferências de cookies</button></li>
       <li><a href="https://www.instagram.com/carlosamaral._/" rel="noopener">Instagram</a></li>
     </ul>
     <p>&copy; <span id="ano">2026</span> Uma Noite na Itália em Casa. Texto e receitas: Carlos Amaral. Ilustrações: acervo CM.</p>
   </div>
 </footer>
+<div id="cookie-banner" class="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" hidden>
+  <p><strong id="cookie-titulo">Cookies, só com a sua permissão.</strong> Usamos cookies de medição (Google Analytics) para saber quais páginas ajudam as pessoas. Nada é ativado antes de você escolher. <a href="/uma-noite-na-italia/privacidade/">Saiba mais</a>.</p>
+  <div class="actions">
+    <button type="button" class="btn" data-consent="granted">Aceitar</button>
+    <button type="button" class="btn btn-sec" data-consent="denied">Recusar</button>
+  </div>
+</div>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/uma-noite-na-italia/assets/css/style.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/uma-noite-na-italia/assets/js/site.js" defer></script>
-
+<script src="/uma-noite-na-italia/assets/js/consent.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Pizza na churrasqueira com pedra refratária: como fazer em casa", "description": "Sem forno de pizza? Pedra refratária bem quente, massa de fermentação lenta e pouco recheio. Como assar pizza na churrasqueira ou no forno de casa.", "author": {"@type": "Person", "name": "Carlos Amaral"}, "inLanguage": "pt-BR", "datePublished": "2026-12-06", "mainEntityOfPage": "https://carlosabdoamaral.github.io/uma-noite-na-italia/blog/pizza-na-churrasqueira-pedra-refrataria/", "image": "https://carlosabdoamaral.github.io/uma-noite-na-italia/assets/img/og-capa.jpg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Recipe", "name": "Pizza Margherita na pedra refratária", "author": {"@type": "Person", "name": "Carlos Amaral"}, "recipeCuisine": "Italiana", "recipeCategory": "Pizza", "recipeYield": "1 pizza", "cookTime": "PT8M", "recipeIngredient": ["1 bola de massa de fermentação lenta", "60 g de molho de tomate", "200 g de queijo", "6 tomates-cereja cortados ao meio", "6 folhas de manjericão"], "recipeInstructions": [{"@type": "HowToStep", "text": "Ponha a pedra refratária na grade mais alta e aqueça no máximo por pelo menos 45 minutos. Sem pedra, use uma assadeira grossa virada de cabeça para baixo."}, {"@type": "HowToStep", "text": "Tire as bolas de massa da geladeira 1 hora antes. Massa gelada encolhe e rasga."}, {"@type": "HowToStep", "text": "Na bancada enfarinhada, aperte do centro para fora com as pontas dos dedos, deixando dois dedos de borda sem tocar."}, {"@type": "HowToStep", "text": "Levante o disco e gire sobre os punhos para o peso esticar a massa. Nada de rolo."}, {"@type": "HowToStep", "text": "Passe para uma pá polvilhada com sêmola e espalhe molho, queijo e cobertura depressa."}, {"@type": "HowToStep", "text": "Deslize para a pedra com um tranco curto e asse de 5 a 8 minutos, até a borda inflar e manchar."}, {"@type": "HowToStep", "text": "Ponha o manjericão na saída e espere 3 minutos para a pedra reaquecer antes da próxima."}]}</script>
 </head>
@@ -66,11 +66,18 @@
     <img class="foot-logo" src="/uma-noite-na-italia/assets/img/ilustracoes/logo-cm-128.webp" width="64" height="64" alt="C coração M" loading="lazy">
     <ul>
       <li><a href="/uma-noite-na-italia/privacidade/">Política de privacidade</a></li>
-
+      <li><button type="button" class="linkbtn" data-open-cookies>Preferências de cookies</button></li>
       <li><a href="https://www.instagram.com/carlosamaral._/" rel="noopener">Instagram</a></li>
     </ul>
     <p>&copy; <span id="ano">2026</span> Uma Noite na Itália em Casa. Texto e receitas: Carlos Amaral. Ilustrações: acervo CM.</p>
   </div>
 </footer>
+<div id="cookie-banner" class="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" hidden>
+  <p><strong id="cookie-titulo">Cookies, só com a sua permissão.</strong> Usamos cookies de medição (Google Analytics) para saber quais páginas ajudam as pessoas. Nada é ativado antes de você escolher. <a href="/uma-noite-na-italia/privacidade/">Saiba mais</a>.</p>
+  <div class="actions">
+    <button type="button" class="btn" data-consent="granted">Aceitar</button>
+    <button type="button" class="btn btn-sec" data-consent="denied">Recusar</button>
+  </div>
+</div>
 </body>
 </html>

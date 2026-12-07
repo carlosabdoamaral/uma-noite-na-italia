@@ -9,7 +9,7 @@
 (function () {
   var CONFIG = {
     GTM_ID: "",    // preencher, ex.: GTM-XXXXXXX
-    GA4_ID: "",    // preencher, ex.: G-XXXXXXXXXX
+    GA4_ID: "G-S8BBJN928W",
     PIXEL_ID: ""   // preencher, ex.: 123456789012345
   };
   var KEY = "unic_consent_v1";
@@ -35,7 +35,7 @@
       if (real(CONFIG.GA4_ID)) {
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag("js", new Date());
-        window.gtag("config", CONFIG.GA4_ID, { anonymize_ip: true });
+        window.gtag("config", CONFIG.GA4_ID, {});
         loadScript("https://www.googletagmanager.com/gtag/js?id=" + CONFIG.GA4_ID);
       }
       if (real(CONFIG.PIXEL_ID)) {
@@ -73,6 +73,22 @@
     send(metaName, params);
   };
 
+  /* Revogação: desliga o GA4 na página e apaga os cookies _ga já gravados */
+  function revoke() {
+    if (real(CONFIG.GA4_ID)) window["ga-disable-" + CONFIG.GA4_ID] = true;
+    if (window.gtag) window.gtag("consent", "update", { analytics_storage: "denied", ad_storage: "denied" });
+    var host = location.hostname, parts = host.split("."), doms = ["", host, "." + host];
+    if (parts.length > 2) doms.push("." + parts.slice(-2).join("."));
+    document.cookie.split(";").forEach(function (ck) {
+      var name = ck.split("=")[0].trim();
+      if (name === "_ga" || name.indexOf("_ga_") === 0 || name === "_gid") {
+        doms.forEach(function (d) {
+          document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + (d ? "; domain=" + d : "");
+        });
+      }
+    });
+  }
+
   function initBanner() {
     var banner = document.getElementById("cookie-banner");
     if (!banner) return;
@@ -84,6 +100,7 @@
       var v = t.getAttribute("data-consent");
       setConsent(v); banner.hidden = true;
       if (v === "granted") { loadTrackers(); firePageEvents(); }
+      else revoke();
     });
     document.querySelectorAll("[data-open-cookies]").forEach(function (b) {
       b.addEventListener("click", function () {
