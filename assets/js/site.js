@@ -5,7 +5,6 @@
   var calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function pronto() {
-    requestAnimationFrame(function () { doc.classList.add("loaded"); });
     cabecalho(); menu(); revelar(); abas(); mapa();
     if (!calmo) parallax();
   }
@@ -41,24 +40,22 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  /* Parallax muito sutil: itens da mesa e fotos */
+  /* Parallax muito sutil: itens da mesa e fotos. Só em telas largas; lê tudo antes de escrever. */
   function parallax() {
-    var itens = [].slice.call(document.querySelectorAll("[data-depth], [data-parallax]"));
+    if (!window.matchMedia("(min-width: 900px)").matches) return;
+    var itens = [].slice.call(document.querySelectorAll("[data-depth], [data-parallax]")).map(function (el) {
+      return { el: el, f: el.hasAttribute("data-depth") ? -parseFloat(el.getAttribute("data-depth")) * 0.012 : -parseFloat(el.getAttribute("data-parallax")) };
+    });
     if (!itens.length) return;
     var pend = false;
     function quadro() {
       pend = false;
       var vh = window.innerHeight;
-      itens.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        var c = (r.top + r.height / 2 - vh / 2);
-        var f = el.hasAttribute("data-depth") ? -parseFloat(el.getAttribute("data-depth")) * 0.012 : -parseFloat(el.getAttribute("data-parallax"));
-        el.style.translate = "0 " + (c * f).toFixed(1) + "px";
-      });
+      var med = itens.map(function (i) { var r = i.el.getBoundingClientRect(); return r.bottom < -100 || r.top > vh + 100 ? null : r.top + r.height / 2 - vh / 2; });
+      itens.forEach(function (i, k) { if (med[k] !== null) i.el.style.translate = "0 " + (med[k] * i.f).toFixed(1) + "px"; });
     }
     window.addEventListener("scroll", function () { if (!pend) { pend = true; requestAnimationFrame(quadro); } }, { passive: true });
-    quadro();
+    requestAnimationFrame(quadro);
   }
 
   /* Abas acessíveis (setas, Home, End) */
